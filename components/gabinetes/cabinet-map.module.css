@@ -1,0 +1,278 @@
+.page {
+  --panel: #0b1120;
+  --line: #26364b;
+  --muted: #a4b3c8;
+  --blue: #60a5fa;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: clamp(1.15rem, 4vw, 3rem);
+  color: #f5f7fa;
+}
+
+.intro, .cabinetHeader, .boardCaption, .dialogHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.intro { margin-bottom: 1.25rem; align-items: flex-end; }
+.intro h1 { margin: 0.3rem 0; font-size: clamp(2.45rem, 6vw, 4rem); line-height: 1.02; font-weight: 650; }
+.eyebrow, .portCode, .boardCaption strong {
+  color: var(--blue);
+  font: 600 0.875rem/1.4 var(--font-mono, monospace);
+}
+.eyebrow { display: flex; align-items: center; gap: 0.55rem; }
+.subtitle { margin-top: 0.65rem; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.75rem; white-space: nowrap; color: #bfdbfe; border: 1px solid #2d4669; border-radius: 0.5rem; background: #0d1b2e; font-size: 0.875rem; }
+.levels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 100%;
+  margin-bottom: 1.1rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--panel);
+}
+.levels a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.42rem;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.levels a:hover { background: #14243b; }
+.levels a[aria-current="page"] { color: #eff6ff; background: #173760; border-color: #426e9f; }
+.overview { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(16rem, 1fr); gap: 1.25rem; align-items: start; }
+
+.cabinet, .guide { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; }
+.cabinetHeader { padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--line); }
+.cabinetHeader h2, .guide h2 { font-size: 1.15rem; font-weight: 650; }
+.cabinetHeader > span { color: var(--muted); font: 0.875rem var(--font-mono, monospace); }
+.picker select {
+  width: auto;
+  max-width: 100%;
+  min-height: 2.75rem;
+  appearance: none;
+  border-radius: 0.55rem;
+  border: 1px solid var(--line);
+  color: #f5f7fa;
+  background: #0b1525 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23a4b3c8' stroke-width='1.6'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 0.65rem center / 1rem no-repeat;
+  padding: 0.5rem 2.05rem 0.5rem 0.7rem;
+  font-size: 0.875rem;
+}
+.frame {
+  margin: clamp(0.6rem, 2vw, 1rem);
+  border: 1px solid #34465d;
+  border-radius: 0.65rem;
+  background-color: #091523;
+  background-image: linear-gradient(#2739523b 1px, transparent 1px), linear-gradient(90deg, #2739523b 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: hidden;
+}
+.auxiliary { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; border-bottom: 4px solid #28384d; padding: 0.55rem; }
+.auxSource, .auxModules { display: grid; place-items: center; min-height: 2.8rem; padding-inline: 0.2rem; border: 1px dashed #40526a; border-radius: 0.4rem; background: #101c2b; text-align: center; font-size: 0.875rem; color: var(--muted); }
+.boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.4rem, 1.5vw, 0.75rem); padding: clamp(0.4rem, 1.5vw, 0.75rem); }
+.singleBoard { grid-template-columns: minmax(0, 1fr); width: min(100%, 25rem); margin-inline: auto; }
+.board {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+  text-align: left;
+  border: 1px solid #2b4564;
+  border-radius: 0.55rem;
+  background: #101e30;
+  padding: clamp(0.42rem, 1.25vw, 0.75rem);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+button.board:hover, button.board:focus-visible { border-color: var(--blue); background: #132943; }
+.boardCaption { color: #bfdbfe; gap: 0.25rem; }
+.board > span { font-size: 0.875rem; line-height: 1.25; }
+.board .drawing { width: 100%; height: auto; max-height: 8.5rem; margin-block: 0.15rem; }
+
+.drawing { display: block; }
+.pcb { fill: #0c1a2b; stroke: #5791cb; stroke-width: 2; }
+.traces { stroke: #3d668d; opacity: 0.75; }
+.components { fill: #172e48; stroke: #547a9e; stroke-width: 1.3; }
+.silkscreen { fill: #93c5fd; font: 700 13px var(--font-mono, monospace); }
+.terminals rect { fill: #1d3b60; stroke: #72a6d6; stroke-width: 1.25; }
+.terminals circle { fill: #0b1929; stroke: #8bb5d8; stroke-width: 1; }
+.terminals [data-occupied="true"] rect { fill: #194b38; stroke: #7de7ab; stroke-width: 2; }
+.terminals [data-occupied="true"] circle { stroke: #a6edc3; }
+.jack { fill: #0b1929; stroke: #8bb5d8; stroke-width: 1; }
+
+.guide { padding: 1.15rem; }
+.guideIcon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-bottom: 0.75rem; border-radius: 0.6rem; background: #122848; color: var(--blue); }
+.guide ol { margin: 0.75rem 0 1.15rem; padding-left: 1.35rem; list-style: decimal; color: #cbd5e1; }
+.guide li { padding-left: 0.15rem; margin-bottom: 0.5rem; }
+.guide li::marker { color: var(--blue); }
+
+.wiring {
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+.wiring h2 { margin-bottom: 0.7rem; font-size: 1.15rem; font-weight: 650; }
+.wiringOptions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.wiringOptions button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wiringOptions button:hover,
+.wiringOptions button[aria-pressed="true"] {
+  border-color: #426e9f;
+  background: #173760;
+  color: #eff6ff;
+}
+.wiringRun {
+  --wire: #93c5fd;
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: #081322;
+}
+.wiringRun[data-wire="power"] { --wire: #facc8f; }
+.wiringRun[data-wire="tamper"] { --wire: #c4b5fd; }
+.wiringRun[data-wire="p-fail"] { --wire: #a7ebcc; }
+.wiringViewport { overflow-x: auto; margin-bottom: 0.85rem; border-radius: 0.5rem; }
+.wiringViewport:focus-visible { outline: 2px solid var(--wire); outline-offset: 2px; }
+.wiringDiagram { display: block; width: 100%; min-width: 36rem; max-width: 52rem; height: auto; margin-inline: auto; }
+.wiringFrame { fill: #0b1728; stroke: #314763; }
+.wiringSource rect { fill: #152339; stroke: var(--wire); stroke-width: 1.5; }
+.wiringSource text, .wiringBoardName { fill: #f5f7fa; font: 650 17px var(--font-heading, sans-serif); }
+.wiringPortName { fill: var(--wire); font: 700 13px var(--font-mono, monospace); }
+.wiringCable { fill: none; stroke: var(--wire); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.wiringContact { fill: var(--wire); stroke: #0b1728; stroke-width: 1; }
+.terminals [data-wire-port="true"] rect { fill: #16283e; stroke: var(--wire); stroke-width: 3; }
+.terminals [data-wire-port="true"] circle { stroke: var(--wire); }
+.wiringNodes { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.wiringNode { display: flex; align-items: center; gap: 0.65rem; }
+.wiringArrow { color: var(--wire); }
+.wiringLabel {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--wire);
+  border-radius: 0.4rem;
+  background: #101d2f;
+  color: #f5f7fa;
+  font-size: 0.875rem;
+}
+.wiringRun p { margin-top: 0.7rem; color: var(--muted); font-size: 0.875rem; }
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(60rem, calc(100% - 1.25rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.25rem);
+  margin: auto;
+  padding: 0;
+  color: #f5f7fa;
+  background: #0b1120;
+  border: 1px solid #354963;
+  border-radius: 0.9rem;
+  box-shadow: 0 24px 80px #0009;
+  overflow: auto;
+}
+.dialog::backdrop { background: #030913bd; }
+.dialogHeader { position: sticky; z-index: 2; top: 0; padding: 0.85rem 1.2rem; background: #0b1120; border-bottom: 1px solid var(--line); }
+.dialogHeader h2 { font-size: 1.85rem; line-height: 1.12; font-weight: 650; }
+.close { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 0.55rem; cursor: pointer; }
+.close:hover { background: #14243b; }
+.dialogBody { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(14rem, 1fr); align-items: start; gap: 0.9rem; padding: 1rem; }
+.dialogBody[data-diagram-only="true"] { grid-template-columns: minmax(0, 1fr); }
+.diagram { position: relative; container-type: inline-size; border-radius: 0.6rem; background: #081322; }
+.diagram > svg { width: 100%; height: auto; }
+.hotspot {
+  --label-direction: to bottom;
+  --port-border: #6e9ccc;
+  --port-fill: #123157f5;
+  --port-active-fill: #1d4ed8;
+  --port-active-edge: #93c5fd;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  border: 1px solid var(--port-border);
+  border-radius: 0.3rem;
+  padding-block: 0.35cqw 0;
+  padding-inline: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #e1efff;
+  font: 700 min(0.86rem, 2.25cqw, var(--label-fit))/1.1 var(--font-mono, monospace);
+  background: linear-gradient(var(--label-direction), var(--port-fill) 0 46%, transparent 48%);
+}
+button.hotspot { cursor: pointer; }
+.hotspot[data-occupied="true"] {
+  --port-border: #7de7ab;
+  --port-fill: #18513c;
+  --port-active-fill: #206a49;
+  --port-active-edge: #a5f3c4;
+  color: #e3fbed;
+}
+.hotspot[data-rotation="180"] {
+  --label-direction: to top;
+  align-items: flex-end;
+  padding-block: 0 0.35cqw;
+}
+button.hotspot:hover, .hotspot[aria-pressed="true"] {
+  z-index: 1;
+  border-color: var(--port-active-edge);
+  box-shadow: 0 0 0 1px var(--port-active-edge);
+  color: #fff;
+  background: linear-gradient(var(--label-direction), var(--port-active-fill) 0 49%, transparent 50%);
+}
+.inspect { display: grid; gap: 0.7rem; min-width: 0; }
+.portLegend { display: flex; align-items: center; gap: 0.5rem; color: #c5f3d6; font-size: 0.875rem; }
+.portLegend::before { content: ""; width: 0.7rem; height: 0.7rem; border: 1px solid #7de7ab; border-radius: 0.2rem; background: #194b38; }
+.picker { display: grid; gap: 0.4rem; font-size: 0.875rem; color: #cbd5e1; }
+.picker select { width: 100%; min-width: 0; }
+.detail { border: 1px solid var(--line); border-radius: 0.6rem; background: #101c2e; padding: 0.9rem; }
+.detail > svg { color: var(--blue); margin-bottom: 0.5rem; }
+.detail h3 { margin-block: 0.15rem 0.35rem; font-size: 1.05rem; font-weight: 650; }
+.detail p { color: var(--muted); font-size: 0.875rem; }
+.detail dl { display: grid; gap: 0.1rem; font-size: 0.875rem; line-height: 1.4; }
+.detail dt { margin-top: 0.4rem; color: var(--muted); }
+.detail dd { color: #eaf0fa; overflow-wrap: anywhere; }
+.page :is(a, button, select):focus-visible { outline: 2px solid #bfdbfe; outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .intro { align-items: flex-start; flex-direction: column; margin-bottom: 1.15rem; }
+  .overview, .dialogBody { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .page { padding-inline: 0.8rem; }
+  .boardCaption strong, .board > span { font-size: 0.8rem; }
+  .dialogBody, .dialogHeader { padding-inline: 0.75rem; }
+}
+
+@media (max-width: 540px) {
+  .wiringRun:not([data-wire="p-fail"]) .wiringNodes { flex-direction: column; align-items: flex-start; }
+  .wiringRun:not([data-wire="p-fail"]) .wiringNode { flex-direction: column; align-items: flex-start; }
+  .wiringArrow { margin-inline-start: 0.65rem; transform: rotate(90deg); }
+}

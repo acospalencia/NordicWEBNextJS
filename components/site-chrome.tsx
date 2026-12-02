@@ -11,7 +11,11 @@ const STANDALONE_ROUTES = new Set([
 export function SiteChrome() {
   const pathname = usePathname();
 
-  if (STANDALONE_ROUTES.has(pathname) || pathname.startsWith("/conteo")) {
+  if (
+    STANDALONE_ROUTES.has(pathname) ||
+    pathname.startsWith("/conteo") ||
+    pathname.startsWith("/gabinetes/")
+  ) {
     return null;
   }
 
